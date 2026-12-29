@@ -1,0 +1,92 @@
+export const PRODUCTS = [
+  {
+    id: 'harness',
+    name: 'Everywhere Harness',
+    category: 'Walkwear',
+    price: 42,
+    blurb: 'Light, tough, and made for muddy detours.',
+    badge: 'Bestseller',
+    bg: '#F2C1A3',
+  },
+  {
+    id: 'bed',
+    name: 'Cloud Nine Bed',
+    category: 'Sleep',
+    price: 118,
+    blurb: 'A bouclé cloud that holds its shape (and your spot).',
+    badge: 'Vet-loved',
+    bg: '#BED8D4',
+  },
+  {
+    id: 'bowl',
+    name: 'Slow Sunday Bowl',
+    category: 'Mealtime',
+    price: 26,
+    blurb: 'Hand-glazed stoneware with a weighted base.',
+    badge: 'New',
+    bg: '#F2D489',
+  },
+  {
+    id: 'wash',
+    name: 'Wild Oat Wash',
+    category: 'Grooming',
+    price: 24,
+    blurb: 'A pH-balanced lather with oat and aloe.',
+    badge: 'Small-batch',
+    bg: '#C8D6B7',
+  },
+];
+
+export const SERVICES = [
+  {
+    id: 'grooming',
+    name: 'Head-to-tail grooming',
+    tag: 'A spa day, minus the weird robe.',
+    desc: 'Bath, cut, nails, ears and a whole lot of praise. Small dogs, big dogs, nervous dogs — all welcome.',
+    price: 'from $65',
+    meta: '60–90 min',
+  },
+  {
+    id: 'training',
+    name: 'Kind-method training',
+    tag: 'Good manners, built on trust.',
+    desc: 'One-to-one sessions for puppies and grown-ups. Loose-leash walks, recall, and calm at the vet.',
+    price: 'from $55',
+    meta: '45 min',
+  },
+  {
+    id: 'daycare',
+    name: 'Small-group daycare',
+    tag: 'A tired dog is a happy dog.',
+    desc: 'Matched playgroups, quiet nap zones, and photo updates. Never more than eight pups at a time.',
+    price: 'from $38',
+    meta: 'Half or full day',
+  },
+];
+
+export const REVIEWS = [
+  {
+    quote:
+      'Biscuit used to shake at the groomer’s door. Now he pulls me toward it. The team is patient, gentle, and genuinely obsessed with him.',
+    name: 'Theo & Biscuit',
+    detail: 'Grooming regular · Portland, OR',
+    initials: 'TB',
+    tone: 'white',
+  },
+  {
+    quote:
+      'The Cloud Nine Bed was supposed to be a birthday gift. Juniper has not left it since. I am writing this from the floor.',
+    name: 'Maya & Juniper',
+    detail: 'Sleep convert · Seattle, WA',
+    initials: 'MJ',
+    tone: 'ink',
+  },
+  {
+    quote:
+      'The harness fits like it was made for Mochi, and daycare keeps her happy and worn out. We are customers for life.',
+    name: 'Priya & Mochi',
+    detail: 'Daycare + goods · Vancouver, WA',
+    initials: 'PM',
+    tone: 'coral',
+  },
+];
