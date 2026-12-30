@@ -5,15 +5,15 @@ export function HarnessArt() {
     <svg viewBox="0 0 400 400" className="product-svg" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="harnessPlate" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F68553" />
-          <stop offset="1" stopColor="#D24F29" />
+          <stop offset="0" stopColor="#D99A66" />
+          <stop offset="1" stopColor="#A65F2F" />
         </linearGradient>
         <linearGradient id="harnessStrap" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#FFF5E5" />
           <stop offset="1" stopColor="#E8D1B4" />
         </linearGradient>
         <filter id="harnessShadow" x="-30%" y="-30%" width="160%" height="180%">
-          <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#7b3118" floodOpacity="0.28" />
+          <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#6A3E20" floodOpacity="0.28" />
         </filter>
       </defs>
 
@@ -24,7 +24,7 @@ export function HarnessArt() {
         <path
           d="M174 146 C174 84 226 84 226 146"
           fill="none"
-          stroke="#9C3D1F"
+          stroke="#8A5229"
           strokeOpacity="0.35"
           strokeWidth="26"
           strokeLinecap="round"
@@ -42,7 +42,7 @@ export function HarnessArt() {
         <path
           d="M140 112 C96 160 92 250 142 296"
           fill="none"
-          stroke="#9C3D1F"
+          stroke="#8A5229"
           strokeOpacity="0.3"
           strokeWidth="34"
           strokeLinecap="round"
@@ -51,7 +51,7 @@ export function HarnessArt() {
         <path
           d="M260 112 C304 160 308 250 258 296"
           fill="none"
-          stroke="#9C3D1F"
+          stroke="#8A5229"
           strokeOpacity="0.3"
           strokeWidth="34"
           strokeLinecap="round"
@@ -95,21 +95,21 @@ export function HarnessArt() {
         <circle cx="284" cy="204" r="15" fill="none" stroke="#D9A13F" strokeWidth="8" />
 
         {/* Girth strap */}
-        <rect x="66" y="252" width="268" height="42" rx="21" fill="#9C3D1F" opacity="0.25" transform="translate(0 5)" />
+        <rect x="66" y="252" width="268" height="42" rx="21" fill="#8A5229" opacity="0.25" transform="translate(0 5)" />
         <rect x="66" y="252" width="268" height="42" rx="21" fill="url(#harnessStrap)" stroke="#C9A98B" strokeWidth="3" />
 
         {/* Chest plate */}
         <path
           d="M200 132 C236 130 257 154 262 196 L267 238 C273 281 245 313 200 320 C155 313 127 281 133 238 L138 196 C143 154 164 130 200 132 Z"
           fill="url(#harnessPlate)"
-          stroke="#9E3E20"
+          stroke="#8A5229"
           strokeWidth="6"
           strokeLinejoin="round"
         />
         <path
           d="M155 218 C159 176 174 154 197 146"
           fill="none"
-          stroke="#FFB591"
+          stroke="#EAC7A4"
           strokeOpacity="0.6"
           strokeWidth="6"
           strokeLinecap="round"
@@ -156,7 +156,7 @@ export function HarnessArt() {
       {/* Tiny sparkles */}
       <path d="M78 112 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#FFF5E5" opacity="0.9" />
       <circle cx="322" cy="132" r="5" fill="#FFF5E5" opacity="0.7" />
-      <circle cx="326" cy="322" r="7" fill="#183A2C" opacity="0.16" />
+      <circle cx="326" cy="322" r="7" fill="#30231D" opacity="0.16" />
     </svg>
   );
 }
@@ -166,8 +166,8 @@ export function BedArt() {
     <svg viewBox="0 0 400 400" className="product-svg" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="bedFront" x1="0" y1="0" x2="0.8" y2="1">
-          <stop offset="0" stopColor="#B4CEB8" />
-          <stop offset="1" stopColor="#7F9E89" />
+          <stop offset="0" stopColor="#B4CFCA" />
+          <stop offset="1" stopColor="#86A59F" />
         </linearGradient>
         <linearGradient id="bedCushion" x1="0" y1="0" x2="0.6" y2="1">
           <stop offset="0" stopColor="#FFF7E9" />
@@ -175,11 +175,11 @@ export function BedArt() {
         </linearGradient>
         <pattern id="bedBoucle" width="20" height="20" patternUnits="userSpaceOnUse">
           <circle cx="5" cy="6" r="2.2" fill="#FFFFFF" opacity="0.36" />
-          <circle cx="14" cy="13" r="1.8" fill="#3E5D4A" opacity="0.28" />
+          <circle cx="14" cy="13" r="1.8" fill="#4E6B62" opacity="0.28" />
           <circle cx="16" cy="4" r="1.2" fill="#FFFFFF" opacity="0.28" />
         </pattern>
         <filter id="bedShadow" x="-30%" y="-30%" width="160%" height="190%">
-          <feDropShadow dx="0" dy="16" stdDeviation="12" floodColor="#2c4a3c" floodOpacity="0.3" />
+          <feDropShadow dx="0" dy="16" stdDeviation="12" floodColor="#3E5950" floodOpacity="0.3" />
         </filter>
         <filter id="bedBlur" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="8" />
@@ -187,24 +187,24 @@ export function BedArt() {
       </defs>
 
       <circle cx="200" cy="204" r="142" fill="#FFF7EA" fillOpacity="0.36" />
-      <ellipse cx="200" cy="332" rx="108" ry="17" fill="#2A4A3C" opacity="0.24" filter="url(#bedBlur)" />
+      <ellipse cx="200" cy="332" rx="108" ry="17" fill="#3C574F" opacity="0.24" filter="url(#bedBlur)" />
 
       <g filter="url(#bedShadow)">
         {/* Back bolster */}
-        <ellipse cx="200" cy="212" rx="142" ry="88" fill="#8FAC97" />
+        <ellipse cx="200" cy="212" rx="142" ry="88" fill="#9AB6B0" />
         <ellipse cx="200" cy="212" rx="142" ry="88" fill="url(#bedBoucle)" />
         <path
           d="M84 168 C112 128 158 118 200 118 C242 118 288 128 316 168"
           fill="none"
-          stroke="#D5E3D3"
+          stroke="#D9E6E3"
           strokeOpacity="0.55"
           strokeWidth="7"
           strokeLinecap="round"
         />
 
         {/* Inner wall */}
-        <ellipse cx="200" cy="212" rx="102" ry="54" fill="#5C7C69" />
-        <ellipse cx="200" cy="214" rx="100" ry="52" fill="#6F8F7C" />
+        <ellipse cx="200" cy="212" rx="102" ry="54" fill="#65857F" />
+        <ellipse cx="200" cy="214" rx="100" ry="52" fill="#74928C" />
 
         {/* Cushion */}
         <ellipse cx="200" cy="226" rx="88" ry="44" fill="url(#bedCushion)" />
@@ -239,7 +239,7 @@ export function BedArt() {
         <path
           d="M84 286 C112 314 154 330 200 330 C246 330 288 314 316 286"
           fill="none"
-          stroke="#E1ECDD"
+          stroke="#E4EEEB"
           strokeOpacity="0.5"
           strokeWidth="6"
           strokeLinecap="round"
@@ -248,13 +248,13 @@ export function BedArt() {
         {/* Woven label */}
         <g transform="rotate(-11 286 286)">
           <rect x="262" y="273" width="50" height="24" rx="6" fill="#F8EDD9" stroke="#B39D7F" strokeWidth="2" />
-          <path d="M272 285 h5 v-6 h5 v6 h5 v6 h-5 v-6 h-5 v6 h-5 z" fill="#EF6A3D" />
-          <circle cx="300" cy="285" r="4" fill="#183A2C" opacity="0.75" />
+          <path d="M272 285 h5 v-6 h5 v6 h5 v6 h-5 v-6 h-5 v6 h-5 z" fill="#C8783F" />
+          <circle cx="300" cy="285" r="4" fill="#30231D" opacity="0.75" />
         </g>
       </g>
 
       {/* Zzz */}
-      <g fill="none" stroke="#183A2C" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" opacity="0.72">
+      <g fill="none" stroke="#30231D" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" opacity="0.72">
         <path d="M294 96 h20 l-20 22 h20" />
         <path d="M326 70 h15 l-15 16 h15" strokeWidth="4" />
       </g>
@@ -340,8 +340,8 @@ export function BowlArt() {
       </g>
 
       {/* Little kibble doodles */}
-      <circle cx="96" cy="122" r="9" fill="#183A2C" opacity="0.2" />
-      <circle cx="118" cy="100" r="5" fill="#183A2C" opacity="0.14" />
+      <circle cx="96" cy="122" r="9" fill="#30231D" opacity="0.2" />
+      <circle cx="118" cy="100" r="5" fill="#30231D" opacity="0.14" />
       <path d="M312 110 C312 110 298 124 298 133 C298 141 304 146 312 146 C320 146 326 141 326 133 C326 124 312 110 312 110 Z" fill="#FFF7EA" opacity="0.82" />
     </svg>
   );
@@ -361,7 +361,7 @@ export function WashArt() {
           <stop offset="1" stopColor="#DEC9A9" />
         </linearGradient>
         <filter id="washShadow" x="-40%" y="-30%" width="180%" height="190%">
-          <feDropShadow dx="0" dy="14" stdDeviation="11" floodColor="#203e38" floodOpacity="0.32" />
+          <feDropShadow dx="0" dy="14" stdDeviation="11" floodColor="#314943" floodOpacity="0.32" />
         </filter>
         <filter id="washBlur" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="8" />
@@ -369,10 +369,10 @@ export function WashArt() {
       </defs>
 
       <circle cx="200" cy="204" r="142" fill="#FFF7EA" fillOpacity="0.36" />
-      <ellipse cx="200" cy="338" rx="92" ry="16" fill="#2B4434" opacity="0.24" filter="url(#washBlur)" />
+      <ellipse cx="200" cy="338" rx="92" ry="16" fill="#3A5249" opacity="0.24" filter="url(#washBlur)" />
 
       {/* Oat sprigs behind the bottle */}
-      <g fill="none" stroke="#6F8060" strokeWidth="4.5" strokeLinecap="round">
+      <g fill="none" stroke="#8A9688" strokeWidth="4.5" strokeLinecap="round">
         <path d="M122 322 C116 270 120 214 140 166" />
         <path d="M286 328 C296 282 294 236 280 194" />
       </g>
@@ -419,7 +419,7 @@ export function WashArt() {
           fontSize="25"
           fontWeight="600"
           letterSpacing="-0.5"
-          fill="#183A2C"
+          fill="#30231D"
         >
           Wild Oat
         </text>
@@ -430,11 +430,11 @@ export function WashArt() {
           fontFamily="'Fraunces Variable', Georgia, serif"
           fontStyle="italic"
           fontSize="15"
-          fill="#D6572F"
+          fill="#A65F2F"
         >
           gentle wash
         </text>
-        <line x1="172" y1="268" x2="228" y2="268" stroke="#183A2C" strokeOpacity="0.22" strokeWidth="1.5" />
+        <line x1="172" y1="268" x2="228" y2="268" stroke="#30231D" strokeOpacity="0.22" strokeWidth="1.5" />
         <text
           x="200"
           y="283"
@@ -443,11 +443,11 @@ export function WashArt() {
           fontSize="7.5"
           fontWeight="650"
           letterSpacing="1.4"
-          fill="#183A2C"
+          fill="#30231D"
         >
           OAT + ALOE · pH BALANCED
         </text>
-        <g fill="#183A2C" opacity="0.75">
+        <g fill="#30231D" opacity="0.75">
           <ellipse cx="200" cy="296" rx="6" ry="4.6" />
           <circle cx="192" cy="290" r="2.3" />
           <circle cx="197" cy="287.5" r="2.3" />

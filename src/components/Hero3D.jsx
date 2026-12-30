@@ -2,20 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUpRight,
+  Bone,
   CalendarDays,
   Check,
   Heart,
-  MoveHorizontal,
   PawPrint,
+  Play,
   Plus,
   Sparkles,
+  Square,
   Star,
 } from 'lucide-react';
 import DogScene from './DogScene.jsx';
 
-const HEART_COLORS = ['coral', 'butter', 'cream'];
+const HEART_COLORS = ['coral', 'butter', 'rose'];
+const TREAT_MESSAGES = ['Biscuit loves that!', 'Biscuit jumps for joy!', 'Yum! Biscuit ate the treat.'];
 
-export default function Hero3D({ onAdd, onBook }) {
+export default function Hero3D({ onAdd, onBook, hideDog = false, playing = false, onTogglePlay }) {
   const rotationTarget = useRef(-0.1);
   const dragState = useRef({ active: false, startX: 0, startRotation: 0, moved: false, pointerId: null });
   const [isDragging, setIsDragging] = useState(false);
@@ -39,23 +42,34 @@ export default function Hero3D({ onAdd, onBook }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (hideDog) setHearts([]);
+  }, [hideDog]);
+
   const triggerTreat = () => {
+    if (hideDog) return;
     setTreatKey((key) => key + 1);
 
-    const batch = Array.from({ length: 3 }, (_, i) => ({
-      id: ++heartId.current,
-      left: 43 + Math.random() * 14,
-      drift: (i - 1) * 40 + (Math.random() * 18 - 9),
-      delay: i * 70,
-      rotate: -20 + Math.random() * 40,
-      color: HEART_COLORS[i % HEART_COLORS.length],
-    }));
+    const batch = Array.from({ length: 7 }, (_, i) => {
+      const side = i % 2 === 0 ? -1 : 1;
+      return {
+        id: ++heartId.current,
+        left: 50 + side * (7 + Math.random() * 13),
+        top: 27 + Math.random() * 11,
+        drift: side * (12 + Math.random() * 24),
+        delay: 140 + i * 55 + Math.round(Math.random() * 70),
+        rotate: -22 + Math.random() * 44,
+        size: 20 + Math.round(Math.random() * 12),
+        color: HEART_COLORS[i % HEART_COLORS.length],
+      };
+    });
     setHearts((current) => [...current, ...batch]);
 
     const ids = new Set(batch.map((heart) => heart.id));
     const timeout = setTimeout(() => {
       setHearts((current) => current.filter((heart) => !ids.has(heart.id)));
-    }, 1250);
+      timers.current = timers.current.filter((entry) => entry !== timeout);
+    }, 2500);
     timers.current.push(timeout);
   };
 
@@ -179,7 +193,7 @@ export default function Hero3D({ onAdd, onBook }) {
           className={`hero-stage${isDragging ? ' is-dragging' : ''}`}
           role="group"
           tabIndex={0}
-          aria-label="Interactive 3D dog named Biscuit. Drag or use the arrow keys to spin him. Tap or press Enter to give him a treat."
+          aria-label="Interactive 3D dog named Biscuit. Drag or use the arrow keys to spin him. Tap him, press Enter, or use the Feed a treat button to give him a treat."
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={endDrag}
@@ -198,17 +212,31 @@ export default function Hero3D({ onAdd, onBook }) {
             </svg>
           </div>
 
-          <DogScene rotationTarget={rotationTarget} treatKey={treatKey} reducedMotion={reducedMotion} />
+          <DogScene
+            rotationTarget={rotationTarget}
+            treatKey={treatKey}
+            reducedMotion={reducedMotion}
+            hideDog={hideDog}
+          />
 
           <div className="stage-topline">
             <span className="stage-chip">
               <Sparkles size={14} />
               New: the Everywhere Harness
             </span>
-            <span className="stage-chip stage-chip--ghost">
-              <span className="live-dot" />
-              Biscuit, Chief Sniffer
-            </span>
+            <button
+              type="button"
+              className={`stage-play${playing ? ' is-playing' : ''}`}
+              onClick={onTogglePlay}
+              aria-pressed={playing}
+            >
+              {playing ? (
+                <Square size={13} fill="currentColor" strokeWidth={0} />
+              ) : (
+                <Play size={14} fill="currentColor" strokeWidth={0} />
+              )}
+              <span>{playing ? 'Stop playing' : 'Play with me'}</span>
+            </button>
           </div>
 
           <div className="stage-hearts" aria-hidden="true">
@@ -218,12 +246,13 @@ export default function Hero3D({ onAdd, onBook }) {
                 className={`stage-heart stage-heart--${heart.color}`}
                 style={{
                   left: `${heart.left}%`,
+                  top: `${heart.top}%`,
                   '--drift': `${heart.drift}px`,
                   '--rot': `${heart.rotate}deg`,
                   animationDelay: `${heart.delay}ms`,
                 }}
               >
-                <Heart size={26} fill="currentColor" strokeWidth={1.5} />
+                <Heart size={heart.size} fill="currentColor" strokeWidth={1.5} />
               </span>
             ))}
           </div>
@@ -248,15 +277,20 @@ export default function Hero3D({ onAdd, onBook }) {
             </button>
           </div>
 
-          <div className="stage-hint" aria-hidden="true">
-            <MoveHorizontal size={15} />
-            <span>Drag to spin</span>
-            <i />
-            <span>Tap for a treat</span>
-          </div>
+          {!hideDog && (
+            <button
+              type="button"
+              className="stage-feed"
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={triggerTreat}
+            >
+              <Bone size={16} strokeWidth={2.4} />
+              <span>Feed a treat</span>
+            </button>
+          )}
 
           <span className="sr-only" aria-live="polite">
-            {treatKey > 0 ? 'Biscuit loves that!' : ''}
+            {treatKey > 0 ? TREAT_MESSAGES[(treatKey - 1) % TREAT_MESSAGES.length] : ''}
           </span>
         </div>
       </div>

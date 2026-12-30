@@ -21,9 +21,9 @@ import {
 } from 'lucide-react';
 import Header from './components/Header.jsx';
 import Hero3D from './components/Hero3D.jsx';
-import { ProductArt } from './components/ProductArt.jsx';
 import BookingModal from './components/BookingModal.jsx';
 import BagDrawer from './components/BagDrawer.jsx';
+import ScrollCompanion from './components/ScrollCompanion.jsx';
 import { PRODUCTS, REVIEWS, SERVICES } from './data/content.js';
 
 const SERVICE_ICONS = {
@@ -53,9 +53,20 @@ const STORY_STATS = [
   { value: '8 yrs', label: 'in Portland' },
 ];
 
+// Where the note line starts on the bubble and points on each product photo.
+const NOTE_TAIL = {
+  harness: { left: '30%', angle: '28deg', len: '104px' },
+  bed: { left: '34%', angle: '32deg', len: '96px' },
+  bowl: { left: '36%', angle: '20deg', len: '166px' },
+  wash: { left: '30%', angle: '38deg', len: '96px' },
+};
+
 function ProductCard({ product, index, onAdd }) {
   const [added, setAdded] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
   const timer = useRef(null);
+  const noteId = `product-note-${product.id}`;
+  const tail = NOTE_TAIL[product.id] ?? { left: '32%', angle: '30deg', len: '96px' };
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -67,11 +78,45 @@ function ProductCard({ product, index, onAdd }) {
   };
 
   return (
-    <article className="product-card">
+    <article className={`product-card${noteOpen ? ' is-open' : ''}`}>
+      <div className="product-top">
+        <button
+          type="button"
+          className="product-index"
+          aria-expanded={noteOpen}
+          aria-controls={noteId}
+          aria-label={noteOpen ? `Hide note about ${product.name}` : `Show note about ${product.name}`}
+          onClick={() => setNoteOpen((open) => !open)}
+        >
+          <span>0{index + 1}</span>
+          <Plus size={13} strokeWidth={2.8} aria-hidden="true" />
+        </button>
+      </div>
       <div className="product-art" style={{ backgroundColor: product.bg }}>
         <span className="product-badge">{product.badge}</span>
-        <span className="product-index">0{index + 1}</span>
-        <ProductArt id={product.id} />
+        <img
+          className="product-photo"
+          src={product.image}
+          alt={product.imageAlt}
+          loading="lazy"
+          decoding="async"
+        />
+        <div
+          id={noteId}
+          className={`product-note${noteOpen ? ' is-open' : ''}`}
+          aria-hidden={!noteOpen}
+          style={{
+            '--note-left': tail.left,
+            '--note-angle': tail.angle,
+            '--note-len': tail.len,
+          }}
+        >
+          <div className="product-note__bubble">
+            <strong>{product.name}</strong>
+            <span>{product.note}</span>
+            <i className="product-note__tail" aria-hidden="true" />
+          </div>
+        </div>
       </div>
       <div className="product-info">
         <div className="product-meta">
@@ -109,6 +154,7 @@ function Stars({ count = 5, size = 14 }) {
 export default function App() {
   const [bag, setBag] = useState([]);
   const [bagOpen, setBagOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [booking, setBooking] = useState(null);
   const [toast, setToast] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -116,6 +162,8 @@ export default function App() {
   const toastTimer = useRef(null);
 
   const bagCount = bag.reduce((sum, item) => sum + item.qty, 0);
+  const stopPlaying = useCallback(() => setPlaying(false), []);
+  const togglePlaying = useCallback(() => setPlaying((value) => !value), []);
 
   const showToast = useCallback((message) => {
     setToast({ id: Date.now(), message });
@@ -217,7 +265,13 @@ export default function App() {
       <Header bagCount={bagCount} onOpenBag={openBag} onBook={openBooking} />
 
       <main>
-        <Hero3D onAdd={addToBag} onBook={openBooking} />
+        <Hero3D
+          onAdd={addToBag}
+          onBook={openBooking}
+          hideDog={playing}
+          playing={playing}
+          onTogglePlay={togglePlaying}
+        />
 
         <div className="marquee" aria-hidden="true">
           <div className="marquee__track">
@@ -606,6 +660,8 @@ export default function App() {
           </>
         )}
       </div>
+
+      <ScrollCompanion playing={playing} onStop={stopPlaying} onFinish={stopPlaying} />
 
       {booking !== null && <BookingModal key={booking} initialService={booking} onClose={() => setBooking(null)} />}
       {bagOpen && (

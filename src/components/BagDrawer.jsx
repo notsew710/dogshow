@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight, Mail, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import { PRODUCTS } from '../data/content.js';
-import { ProductArt } from './ProductArt.jsx';
 
 const FREE_SHIPPING_AT = 60;
 
@@ -90,7 +89,7 @@ export default function BagDrawer({ items, onUpdateQty, onRemove, onClose }) {
                 return (
                   <li key={item.id} className="bag-item">
                     <div className="bag-item__art" style={{ backgroundColor: product.bg }}>
-                      <ProductArt id={product.id} />
+                      <img src={product.image} alt="" loading="lazy" decoding="async" />
                     </div>
                     <div className="bag-item__main">
                       <div className="bag-item__top">
