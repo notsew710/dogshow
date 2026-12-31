@@ -53,22 +53,61 @@ const STORY_STATS = [
   { value: '8 yrs', label: 'in Portland' },
 ];
 
-// Where the note line starts on the bubble and points on each product photo.
+// Where the note line starts on the bubble (anchor) and the spot it points at on
+// the product photo (x, y as fractions of the original image).
 const NOTE_TAIL = {
-  harness: { left: '30%', angle: '28deg', len: '104px' },
-  bed: { left: '34%', angle: '32deg', len: '96px' },
-  bowl: { left: '36%', angle: '20deg', len: '166px' },
-  wash: { left: '30%', angle: '38deg', len: '96px' },
+  harness: { anchor: 0.5, x: 0.46, y: 0.64 },
+  bed: { anchor: 0.5, x: 0.47, y: 0.63 },
+  bowl: { anchor: 0.5, x: 0.4, y: 0.82 },
+  wash: { anchor: 0.5, x: 0.46, y: 0.58 },
 };
 
 function ProductCard({ product, index, onAdd }) {
   const [added, setAdded] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [tail, setTail] = useState({ left: 50, angle: 0, len: 0 });
   const timer = useRef(null);
+  const noteRef = useRef(null);
+  const bubbleRef = useRef(null);
+  const photoRef = useRef(null);
   const noteId = `product-note-${product.id}`;
-  const tail = NOTE_TAIL[product.id] ?? { left: '32%', angle: '30deg', len: '96px' };
+  const geom = NOTE_TAIL[product.id] ?? { anchor: 0.5, x: 0.5, y: 0.6 };
+  const { anchor, x: targetX, y: targetY } = geom;
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Aim the note line from the bubble edge at the chosen point on the photo.
+  const updateTail = useCallback(() => {
+    const note = noteRef.current;
+    const bubble = bubbleRef.current;
+    const photo = photoRef.current;
+    if (!note || !bubble || !photo || !photo.naturalWidth) return;
+    const artW = note.clientWidth;
+    const artH = note.clientHeight;
+    const scale = Math.max(artW / photo.naturalWidth, artH / photo.naturalHeight);
+    const endX = (artW - photo.naturalWidth * scale) / 2 + targetX * photo.naturalWidth * scale;
+    const endY = (artH - photo.naturalHeight * scale) / 2 + targetY * photo.naturalHeight * scale;
+    const startX = bubble.offsetLeft + anchor * bubble.offsetWidth;
+    const startY = bubble.offsetTop + bubble.offsetHeight - 1;
+    const dx = endX - startX;
+    const dy = endY - startY;
+    setTail({
+      left: Math.round(anchor * 1000) / 10,
+      angle: Math.round(((-Math.atan2(dx, dy) * 180) / Math.PI) * 10) / 10,
+      len: Math.max(1, Math.round(Math.hypot(dx, dy))),
+    });
+  }, [anchor, targetX, targetY]);
+
+  useEffect(() => {
+    const note = noteRef.current;
+    const bubble = bubbleRef.current;
+    updateTail();
+    if (!note || !bubble || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(updateTail);
+    ro.observe(note);
+    ro.observe(bubble);
+    return () => ro.disconnect();
+  }, [updateTail]);
 
   const handleAdd = () => {
     onAdd(product.id);
@@ -95,23 +134,26 @@ function ProductCard({ product, index, onAdd }) {
       <div className="product-art" style={{ backgroundColor: product.bg }}>
         <span className="product-badge">{product.badge}</span>
         <img
+          ref={photoRef}
           className="product-photo"
           src={product.image}
           alt={product.imageAlt}
           loading="lazy"
           decoding="async"
+          onLoad={updateTail}
         />
         <div
           id={noteId}
+          ref={noteRef}
           className={`product-note${noteOpen ? ' is-open' : ''}`}
           aria-hidden={!noteOpen}
           style={{
-            '--note-left': tail.left,
-            '--note-angle': tail.angle,
-            '--note-len': tail.len,
+            '--note-left': `${tail.left}%`,
+            '--note-angle': `${tail.angle}deg`,
+            '--note-len': `${tail.len}px`,
           }}
         >
-          <div className="product-note__bubble">
+          <div className="product-note__bubble" ref={bubbleRef}>
             <strong>{product.name}</strong>
             <span>{product.note}</span>
             <i className="product-note__tail" aria-hidden="true" />

@@ -3803,10 +3803,6 @@ ul {
     line-height: 1.35;
   }
 
-  .product-note__tail {
-    height: calc(var(--note-len, 90px) * 0.55);
-  }
-
   .product-note__tail::after {
     bottom: -4px;
     width: 8px;
